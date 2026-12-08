@@ -3,10 +3,13 @@ let last = performance.now(), sndFrame = 0, manual = false;   // manual：テス
 /* 軽くするしくみ（2026-12-08）：
    ・動いている物があるときだけ毎フレーム描く。止まっているときは10フレームに1回（タイトルのカメラのゆれは2フレームに1回）
    ・影は物が動いたときだけ描きなおす（カメラだけ動くときや湯気だけのときは前の影のまま）
-   ・描く細かさ（pixel ratio）は最大1.5。重い端末ではフレームの間隔を見て1まで下げる
+   ・描く細かさ（pixel ratio）は画面の大きさで決める：画素が約160万までの細かさ（最低1.5・最大2.5）。
+     PCは今までどおり1.5、スマホ（390x844・3倍）は2.2くらい（2026-12-08「スマホだと画質が悪すぎる」。前は1.5→重いと1まで下がっていた）。
+     重い端末ではフレームの間隔を見て下げるが、細かい画面では1.5より下げない
    ・食材のモデルは、今の棚の分だけ先に作り、残りはひまなフレームに1つずつ作る */
 let lastInput = -1e9, idleN = 0, buildQ = [];
-const Q = {dpr:Math.min(devicePixelRatio || 1, 1.5), acc:0, n:0};
+const DPR_RAW = devicePixelRatio || 1;
+const Q = {dpr:Math.min(DPR_RAW, Math.min(2.5, Math.max(1.5, Math.sqrt(1.6e6 / (innerWidth * innerHeight))))), min:Math.min(DPR_RAW, 1.5), acc:0, n:0};
 const poke = () => { lastInput = performance.now(); };
 for (const k of ['pointerdown', 'pointerup', 'keydown', 'wheel']) addEventListener(k, poke, {capture:true, passive:true});
 addEventListener('pointermove', e => { if (e.buttons) poke(); }, {capture:true, passive:true});
@@ -14,7 +17,7 @@ function adaptQuality(raw) {   // 動いている場面のフレーム間隔の�
   if (raw > .2) return;   // タブの切りかえなどの止まりは数えない
   Q.acc += raw; if (++Q.n < 90) return;
   const avg = Q.acc / Q.n; Q.acc = Q.n = 0;
-  if (avg > 1 / 42 && Q.dpr > 1) { Q.dpr = Math.max(1, Q.dpr - .25); renderer.setPixelRatio(Q.dpr); renderer.setSize(innerWidth, innerHeight, false); }
+  if (avg > 1 / 42 && Q.dpr > Q.min) { Q.dpr = Math.max(Q.min, Q.dpr - .25); renderer.setPixelRatio(Q.dpr); renderer.setSize(innerWidth, innerHeight, false); }
 }
 /* 絵の具の準備（シェーダーの組み立て）を、はじめて切ったときでなくタイトルのひまなときに済ませておく。
    見えていない道具（包丁・おたま等）と切り口の材質もここで組み立てる */

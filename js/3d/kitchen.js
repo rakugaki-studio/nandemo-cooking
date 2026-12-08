@@ -75,7 +75,7 @@ function makeEnv(r) {
 }
 function initGL() {
   renderer = new THREE.WebGLRenderer({canvas:$('#gl'), antialias:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Q.dpr);   // 最大1.5（main.js の Q）。重い端末では自動で下げる
+  renderer.setPixelRatio(Q.dpr);   // 画面の大きさで決める（main.js の Q）。重い端末では自動で下げる
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

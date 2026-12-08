@@ -16,7 +16,10 @@ function evFleeMove(dt) {   // updEv から：逃げている物を動かす
   for (const ev of S.ev || []) {
     if (ev.st !== 'flee' || !ev.from) continue;
     const o = vis(ev.n), t = ev.t, walk = EV_WALK.has(ev.n);
+    const px = o.position.x, pz = o.position.z;
     o.position.copy(ev.from).addScaledVector(ev.dir, t * fleeSpeed());
+    // 画面（3Dの見える所）の端まで来たら、そこで足踏み：スマホはカメラが寄っているので、出ていくとタップできない（2026-12-08）
+    if (t > .05) { const r = region(), p = screenOf(o.position.clone().add(V3(0, .8, 0))); if (p[0] < r.x + 45 || p[0] > r.x + r.w - 45 || p[1] > r.y + r.h - 40) { o.position.x = px; o.position.z = pz; } }
     o.position.y = ev.from.y + (walk ? Math.abs(Math.sin(t * 10)) * .35 : Math.min(t, 1.2) * 1.5 + Math.sin(t * 4) * .15);
     o.rotation.z = walk ? Math.sin(t * 10) * .15 : Math.sin(t * 3) * .2;
   }

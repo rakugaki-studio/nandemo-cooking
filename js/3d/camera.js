@@ -1,13 +1,14 @@
 /* ================= camera ================= */
+// n：スマホの縦長（WIDE でない）ときに hw・hh にかける寄り具合（2026-12-08「スマホだと少し遠め」）。縦長は横幅に合わせて引くので遠くなりやすい
 const SHOTS = {
   title:{t:[-1, 5.6, -1], d:[0, .3, 1], hw:16.5, hh:8},
   pick:{t:[-12, 6.5, -1], d:[0, .14, 1], hw:6.8, hh:6.9},
-  prep:{t:[-12, .9, 1.7], d:[0, 1, 1], hw:5.4, hh:2.9},
-  method:{t:[7.8, 1.6, 0], d:[-.12, .6, 1], hw:7.6, hh:4},
-  heat:{t:[B1[0] - .6, 1.6, B1[2] + .3], d:[0, .85, 1], hw:4.4, hh:3},
-  heatA:{t:[7.2, 1.5, .5], d:[0, .9, 1], hw:5.3, hh:3.1},
-  result:{t:[PLATE[0], .7, PLATE[2]], d:[0, 1.25, 1], hw:2.55, hh:2.1},
-  taste:{t:[PLATE[0], .7, PLATE[2]], d:[0, 1.1, 1], hw:2.9, hh:2.2}
+  prep:{t:[-12, .9, 1.7], d:[0, 1, 1], hw:5.4, hh:2.9, n:.8},
+  method:{t:[7.8, 1.6, 0], d:[-.12, .6, 1], hw:7.6, hh:4, n:.88},
+  heat:{t:[B1[0] - .6, 1.6, B1[2] + .3], d:[0, .85, 1], hw:4.4, hh:3, n:.72},
+  heatA:{t:[7.2, 1.5, .5], d:[0, .9, 1], hw:5.3, hh:3.1, n:.74},
+  result:{t:[PLATE[0], .7, PLATE[2]], d:[0, 1.25, 1], hw:2.55, hh:2.1, n:.88},
+  taste:{t:[PLATE[0], .7, PLATE[2]], d:[0, 1.1, 1], hw:2.9, hh:2.2, n:.85}
 };
 SHOTS.book = SHOTS.title;   // 図鑑を開いているあいだは、うしろにタイトルと同じ台所
 const cam = {pos:null, tgt:null, fp:null, ft:null, tp:null, tt:null, k:1, shot:'title', shake:0};
@@ -30,7 +31,8 @@ function setShot(name, instant) {
   camera.updateProjectionMatrix();
   const sh = SHOTS[name]; if (!sh) return;   // 表にない名前（テストの撮影用）はカメラを動かさない
   const tanV = Math.tan(camera.fov * Math.PI / 360);
-  const d = Math.max(sh.hh / (tanV * r.h / ih), sh.hw / (tanV * r.w / ih));
+  const z = WIDE.matches ? 1 : (sh.n || 1);
+  const d = z * Math.max(sh.hh / (tanV * r.h / ih), sh.hw / (tanV * r.w / ih));
   const dir = V3(sh.d[0], sh.d[1], sh.d[2]).normalize();
   cam.tt = V3(sh.t[0], sh.t[1], sh.t[2]); cam.tp = cam.tt.clone().addScaledVector(dir, d);
   if (instant || !cam.pos) { cam.pos = cam.tp.clone(); cam.tgt = cam.tt.clone(); cam.k = 1; }
