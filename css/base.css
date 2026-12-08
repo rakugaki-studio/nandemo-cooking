@@ -1,0 +1,32 @@
+/* VOICE occasion: a silly one-minute cooking game played in a believable kitchen
+   IDEA a TV cooking-show set: a real 3D home kitchen (tile wall, oak shelf, gas stove) with show telop cards over it
+   PICTURE the live 3D kitchen filling the screen; camera moves shelf -> stove -> plate as the game advances
+   COLOUR real kitchen tones in 3D; UI cards in paper white, ink black, ketchup red, egg yellow
+   TYPE Dela Gothic One (telop) + M PLUS Rounded 1c
+   LAYOUT phone: cards at top and bottom, 3D view between; wide PC: cards in a left column, kitchen on the right */
+:root{color-scheme:light;--bg:#ffcf3a;--ink:#1d1a16;--red:#e2361f;--green:#2f8a4a;--paper:#fffdf6;--blue:#2d5d8a;--mute:#6b5f45}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#2b2621;color:var(--ink);font:500 16px/1.5 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.disp{font-family:'Dela Gothic One','Hiragino Kaku Gothic StdN','Yu Gothic',sans-serif;font-weight:400;letter-spacing:-.01em}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#app{position:fixed;inset:0;z-index:1;pointer-events:none}
+.scr{position:absolute;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:560px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding-block:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-bottom,0px));padding-left:max(4vw,12px,env(safe-area-inset-left,0px));padding-right:max(4vw,12px,env(safe-area-inset-right,0px))}
+@media(min-width:600px){.scr{padding-left:20px;padding-right:20px}}
+.scr>*{pointer-events:auto;flex:none}
+.scr>.stage,.rrow>.stage{pointer-events:none;flex:1;min-height:150px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink)}
+.btn{font-family:'Dela Gothic One','Yu Gothic',sans-serif;font-size:20px;line-height:1.2;padding:14px 18px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 var(--ink);cursor:pointer;text-align:center;text-decoration:none;display:block;touch-action:manipulation}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.sub{background:var(--paper);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 5px 0 #6b5f45}
+.btn:disabled{background:#e6d9a8;color:#8a7d5c;box-shadow:0 5px 0 #8a7d5c;border-color:#8a7d5c;cursor:default;filter:none;transform:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-size:18px}
+.step{font-size:14px;font-weight:800;color:var(--mute);white-space:nowrap}
+.pill{background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;padding:6px 12px}
+.link{background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;padding:8px 14px;align-self:center}
+h2{margin:0;font-size:26px;line-height:1.15}

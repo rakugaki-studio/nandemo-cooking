@@ -1,0 +1,23 @@
+/* 調理（火加減の針・説明の札・事件の「取り戻す」・ポップ文字） */
+.gbox{padding:12px 12px 10px}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;font-weight:800;font-size:15px;line-height:1.35;margin-bottom:8px}
+.ghead>span:last-child{white-space:nowrap}
+.ghead b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:20px}
+.gauge{position:relative;height:46px;border:3px solid var(--ink);border-radius:10px;background:linear-gradient(90deg,#9cc9e8 0 30%,#c4e49c 30% 42%,#3d9a55 42% 58%,#c4e49c 58% 70%,#f08a5d 70% 100%);touch-action:manipulation;cursor:pointer}
+.needle{position:absolute;top:-10px;bottom:-10px;width:0;left:50%}
+.needle::before{content:'';position:absolute;left:-3px;top:0;bottom:0;width:6px;background:var(--ink);border-radius:3px}
+.needle::after{content:'';position:absolute;left:-9px;top:-6px;border:9px solid transparent;border-top:12px solid var(--ink)}
+.mark{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:800 13px/19px 'M PLUS Rounded 1c',sans-serif;text-align:center}
+.fpin{position:absolute;top:0;bottom:0;width:0;pointer-events:none}
+.fpin::before{content:'';position:absolute;left:-1.5px;top:0;bottom:0;width:3px;background:rgba(43,30,20,.6)}
+.fpin span{position:absolute;left:0;bottom:2px;transform:translateX(-50%);padding:0 4px;border:2px solid var(--ink);border-radius:6px;background:#fff;font:800 11px/15px 'M PLUS Rounded 1c',sans-serif;white-space:nowrap}
+.fpin.lead span{background:#ffd23f;z-index:1}
+.glab{display:grid;grid-template-columns:30fr 40fr 30fr;font-size:13px;font-weight:800;margin-top:6px;text-align:center}
+.glab span:first-child{text-align:left}.glab span:last-child{text-align:right}
+#stop{padding:12px 14px;font-weight:800;font-size:16px;line-height:1.45;text-align:center;background:#fff3c4;border-style:dashed;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.evback{width:100%;margin-top:8px;font-size:17px;padding:10px}
+.tbar{height:8px;margin-top:8px;border-radius:4px;background:#e9dfc0;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--ink)}
+#pop{position:fixed;z-index:3;left:50%;top:30%;transform:translate(-50%,-50%);font-size:36px;white-space:nowrap;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke;text-shadow:0 4px 0 var(--ink);pointer-events:none;opacity:0}
+#pop.go{animation:pop .8s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-40%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%)}}

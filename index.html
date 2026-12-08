@@ -1,0 +1,187 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>なんでもクッキング</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/title.css">
+<link rel="stylesheet" href="css/pick.css">
+<link rel="stylesheet" href="css/method.css">
+<link rel="stylesheet" href="css/heat.css">
+<link rel="stylesheet" href="css/taste.css">
+<link rel="stylesheet" href="css/result.css">
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/sound-loading.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<canvas id="gl"></canvas>
+<div id="loading" class="disp">キッチンを準備中…<small id="loadmsg">3Dの台所を組み立てています</small></div>
+<div id="pop" class="disp"></div>
+<button class="sndb" id="snd" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><g class="wv" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.5 5a7 7 0 0 1 0 10"/></g><g class="x" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 7.5l4.5 5M17.5 7.5l-4.5 5"/></g></svg><span>音あり</span></button>
+<div id="app">
+  <section class="scr" id="sTitle">
+    <div class="card ttlcard">
+      <h1 class="ttl disp"><small>バカ料理ゲーム</small>なんでも<br>クッキング</h1>
+      <p class="lead">材料3つ、火加減3回、審査員3人。</p>
+    </div>
+    <div class="stage"></div>
+    <div class="card panel">
+      <h3>本日の審査員</h3>
+      <div class="jrow" id="jrow"></div>
+      <p class="found" id="foundT" hidden></p>
+    </div>
+    <div class="acts">
+      <button class="btn sub" id="toBook">料理図鑑</button>
+      <button class="btn" id="go" style="font-size:24px">料理をはじめる</button>
+    </div>
+  </section>
+
+  <section class="scr" id="sPick" hidden>
+    <div class="card top">
+      <div class="bar"><span class="logo disp">材料を3つえらぶ</span><span class="step" id="cnt">0 / 3</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <p class="hint2" id="pickHint">棚の食材をタップするとまな板にのります</p>
+    </div>
+    <div class="stage"><div class="fb" id="fb" hidden></div></div>
+    <div class="acts">
+      <button class="btn sub" id="rand">おまかせ</button>
+      <button class="btn" id="toMethod" disabled>下ごしらえへ</button>
+    </div>
+    <button class="link" id="pickToTitle">タイトルにもどる</button>
+  </section>
+
+  <section class="scr" id="sPrep" hidden>
+    <div class="card top">
+      <div class="bar"><span class="logo disp">下ごしらえ</span><span class="step">2 / 4</span></div>
+      <div class="chips pchips" id="pchips"></div>
+      <p class="hint2" id="prepHint">細かく切るほど火が通りやすく、調理がゆっくり進んで失敗しにくくなります</p>
+    </div>
+    <div class="stage"></div>
+    <div class="prepacts">
+      <button class="btn" id="cut">トントン切る</button>
+      <button class="btn sub" id="mash">つぶす</button>
+      <button class="btn sub" id="unprep">もどす</button>
+    </div>
+    <div class="acts">
+      <button class="btn sub" id="backPick2">材料へ</button>
+      <button class="btn dark" id="toStove">コンロへ</button>
+    </div>
+  </section>
+
+  <section class="scr" id="sMethod" hidden>
+    <div class="bar pill"><span class="logo disp">どう調理する？</span><span class="step">3 / 4</span></div>
+    <div class="stage"></div>
+    <div class="meths" id="meths"></div>
+    <button class="link" id="backPick">下ごしらえにもどる</button>
+  </section>
+
+  <section class="scr" id="sHeat" hidden>
+    <div class="bar pill"><span class="logo disp" id="htitle">火加減チャレンジ</span><span class="step">4 / 4</span></div>
+    <div class="stage"></div>
+    <div class="card gbox">
+      <div class="ghead"><span id="ginfo">針を緑のまんなかで止めよう</span><span>のこり <b id="left">3</b></span></div>
+      <div class="gauge" id="gauge"><div class="needle" id="needle"></div></div>
+      <div class="tbar" id="tbar" hidden><i id="tbarI"></i></div>
+      <button class="btn sub evback" id="evBack" hidden>取り戻す</button>
+      <div class="glab"><span id="gl0">生焼け</span><span id="gl1">ちょうどいい</span><span id="gl2">焦げ</span></div>
+    </div>
+    <div class="card hintp" id="stop">指で調理しよう</div>
+  </section>
+
+  <section class="scr" id="sTaste" hidden>
+    <div class="bar pill"><span class="logo disp">審査員の試食</span><button class="skip" id="skipTaste">とばす</button></div>
+    <div class="stage"></div>
+    <div class="card tasters" id="tasters"></div>
+    <div class="bigfx" id="bigFx" aria-hidden="true"></div>
+  </section>
+
+  <section class="scr" id="sResult" hidden>
+    <div class="bar pill"><span class="logo disp">なんでもクッキング</span><span class="step">審査結果</span></div>
+    <div class="card rtop">
+      <div class="lab">できあがった料理<button class="bknew" id="bookNew" hidden>図鑑に記録</button></div>
+      <h2 class="dname disp" id="dname"></h2>
+    </div>
+    <div class="rrow">
+      <div class="stage"></div>
+      <div class="card sc">
+        <div class="score disp"><b id="score">0</b>点</div>
+        <div class="brk" id="brk"></div>
+        <div class="stamp disp" id="stamp"></div>
+      </div>
+    </div>
+    <ul class="card judges" id="judges"></ul>
+    <div class="racts">
+      <a class="btn dark" id="share" target="_blank" rel="noopener">Xでシェア</a>
+      <button class="btn" id="again">もう一回</button>
+    </div>
+    <button class="link" id="resToTitle">タイトルにもどる</button>
+  </section>
+
+  <section class="scr" id="sBook" hidden>
+    <div class="bar pill"><span class="logo disp">料理図鑑</span><span class="step" id="bookCnt"></span></div>
+    <div class="tabs btabs" id="btabs" role="tablist"></div>
+    <div class="card book" id="bookList"></div>
+    <button class="btn sub" id="bookBack">もどる</button>
+    <div class="bdet" id="bookDet" hidden></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core/base.js"></script>
+<script src="js/core/ingredients.js"></script>
+<script src="js/core/dishes.js"></script>
+<script src="js/core/judges.js"></script>
+<script src="js/core/words.js"></script>
+<script src="js/core/event-table.js"></script>
+<script src="js/core/scoring.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/book.js"></script>
+<script src="js/sound/synth.js"></script>
+<script src="js/sound/sfx.js"></script>
+<script src="js/sound/ambient-bgm.js"></script>
+<script src="js/3d/util.js"></script>
+<script src="js/3d/models-meat-fish.js"></script>
+<script src="js/3d/models-veg-staple.js"></script>
+<script src="js/3d/models-seasoning-sweet.js"></script>
+<script src="js/3d/models-odd.js"></script>
+<script src="js/3d/models-added.js"></script>
+<script src="js/3d/tools.js"></script>
+<script src="js/3d/kitchen.js"></script>
+<script src="js/3d/shelf-tween.js"></script>
+<script src="js/3d/prep-slice.js"></script>
+<script src="js/3d/prep-tools.js"></script>
+<script src="js/3d/particles.js"></script>
+<script src="js/3d/camera.js"></script>
+<script src="js/game/ui.js"></script>
+<script src="js/game/book-ui.js"></script>
+<script src="js/game/events.js"></script>
+<script src="js/game/events-fx.js"></script>
+<script src="js/game/events-flee.js"></script>
+<script src="js/game/heat.js"></script>
+<script src="js/game/gestures.js"></script>
+<script src="js/game/heat-loop.js"></script>
+<script src="js/game/treat.js"></script>
+<script src="js/dish/parts.js"></script>
+<script src="js/dish/table-1-first.js"></script>
+<script src="js/dish/table-2-added.js"></script>
+<script src="js/dish/table-3-secret2.js"></script>
+<script src="js/dish/table-4-more3.js"></script>
+<script src="js/dish/table-5-secret4.js"></script>
+<script src="js/dish/table-6-baku-secret.js"></script>
+<script src="js/dish/table-7-more5.js"></script>
+<script src="js/dish/table-8-secret5.js"></script>
+<script src="js/dish/cut.js"></script>
+<script src="js/dish/generic-bits.js"></script>
+<script src="js/dish/generic-plates.js"></script>
+<script src="js/dish/extra-blast.js"></script>
+<script src="js/dish/prep-parts.js"></script>
+<script src="js/dish/prep-apply.js"></script>
+<script src="js/dish/fled.js"></script>
+<script src="js/dish/build.js"></script>
+<script src="js/dish/photo.js"></script>
+<script src="js/game/tasting.js"></script>
+<script src="js/game/pointer.js"></script>
+<script src="js/main.js"></script>

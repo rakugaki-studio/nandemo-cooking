@@ -1,0 +1,35 @@
+/* 料理図鑑（タブ・料理のマス・くわしく見る札） */
+#sBook{gap:10px}
+.btabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btabs .tab{white-space:normal;padding:6px 2px}
+.btabs .tab small{display:block;font-size:11px;opacity:.75}
+#sBook>.book{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 12px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 6px;font-size:15px}
+.bh span:first-child{font-family:'Dela Gothic One',sans-serif;font-weight:400}
+.bh span:last-child{font-size:13px;color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bk{font:inherit;display:flex;flex-direction:column;gap:2px;padding:5px 5px 7px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.bk:focus-visible,.bknew:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bk.no{border:2.5px dashed #9a8f73;background:transparent;color:var(--mute)}
+.ph{display:grid;place-items:center;aspect-ratio:1;border-radius:7px;overflow:hidden;background:#efe6cc;color:#b3a57d;font:400 26px/1 'Dela Gothic One',sans-serif}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.mk{background:#ffe08a;color:var(--ink)}
+.bk.no.sec .ph{background:#ffd9cf;color:#c9806e}
+.bn{font-size:11px;font-weight:800;color:var(--mute);line-height:1.2;margin-top:3px}
+.bt{font-size:12.5px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.bs{font-size:12px;font-weight:800;color:var(--red);margin-top:auto}
+.bempty{margin:14px 4px 4px;font-size:13px;font-weight:800;color:var(--mute);text-align:center}
+.bdet{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:rgba(29,26,22,.55);pointer-events:auto}
+.bdet .card{width:min(360px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.bdet .ph{width:min(200px,60vw);margin:0 auto;font-size:56px}
+.bdet h2{font-size:22px;text-align:center;overflow-wrap:anywhere}
+.bbest{margin:0;text-align:center;font-weight:800}
+.bbest b{font-weight:400;font-size:34px;letter-spacing:-.04em;color:var(--red)}
+.bbest span{display:inline-block;margin-left:10px;padding:2px 7px;border:2.5px solid var(--red);border-radius:5px;color:var(--red);font-size:13px;transform:rotate(-4deg)}
+.bnote{margin:0;text-align:center;font-weight:800;color:var(--mute)}
+.bdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:2px 0 4px;font-size:14px;font-weight:800}
+.bdl dt{color:var(--mute)}
+.bdl dd{margin:0;overflow-wrap:anywhere}
+.bdet .btn{margin-top:4px}
+.bhint{font-size:11px;font-weight:800;color:#8a6a1a;margin-top:auto}
+.bdet .bhintb{background:#ffe08a}

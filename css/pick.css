@@ -1,0 +1,23 @@
+/* 材料えらび・下ごしらえ（上のカード、棚のタブ、えらんだ材料の札） */
+.top{padding:10px 12px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.chip{height:38px;border:2.5px dashed #9a8f73;border-radius:10px;background:transparent;font:inherit;font-weight:800;font-size:13px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;white-space:nowrap;overflow:hidden}
+.chip.on{border:2.5px solid var(--ink);background:#ffe08a;color:var(--ink);cursor:pointer}
+.chip.on::after{content:'×';font-size:16px;line-height:1}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tab{font:inherit;font-weight:800;font-size:13px;line-height:1.2;padding:7px 2px;border:2.5px solid var(--ink);border-radius:9px;background:#fff3c4;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden}
+.tab.odd{background:#ffd9cf;font-size:12px;letter-spacing:-.06em}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab b{display:inline-block;min-width:1.3em;margin-left:2px;border-radius:9px;background:var(--red);color:#fff;font-size:12px}
+.hint2{font-size:13px;font-weight:800;color:var(--mute);margin:6px 0 0;text-align:center}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.acts .sub{font-size:17px;padding-inline:6px;white-space:nowrap}
+.pchips .chip{height:auto;min-height:44px;flex-direction:column;gap:0;line-height:1.2;padding:4px;border-style:solid;border-color:var(--ink);color:var(--ink);background:#fff3c4;cursor:pointer;white-space:normal}
+.pchips .chip small{font-size:12px;color:var(--mute)}
+.pchips .chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.pchips .chip[aria-pressed=true] small{color:#ffe08a}
+.prepacts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.prepacts .btn{font-size:17px;padding:12px 6px;white-space:nowrap}
+.fb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;pointer-events:auto;align-content:start}
+.fb button{font:inherit;font-weight:800;font-size:13px;padding:10px 2px;border:2.5px solid var(--ink);border-radius:9px;background:var(--paper);cursor:pointer}
+.fb button.on{background:#ffe08a}
